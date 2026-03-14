@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories for You ❤️</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Georgia,serif;
+background:linear-gradient(180deg,#0b132b,#1c2541,#3a506b);
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+opacity:0;
+transition:opacity 2s;
+}
+
+.show{opacity:1}
+
+/* PASSWORD PAGE */
+
+#passwordPage{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#0b132b;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#passwordPage input{
+padding:10px;
+border-radius:20px;
+border:none;
+margin-top:10px;
+}
+
+#passwordPage button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#6b4e6b;
+color:white;
+}
+
+/* STARS */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.3}
+to{opacity:1}
+}
+
+/* HEARTS */
+
+.hearts span{
+position:fixed;
+bottom:-50px;
+animation:heartFloat 10s linear infinite;
+}
+
+@keyframes heartFloat{
+0%{transform:translateY(0);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-100vh);opacity:0}
+}
+
+/* BALLOONS */
+
+.balloons{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.balloon{
+position:absolute;
+width:35px;
+height:45px;
+background:#ff6b81;
+border-radius:50%;
+animation:float 20s infinite linear;
+}
+
+.balloon:nth-child(1){left:15%;}
+.balloon:nth-child(2){left:42%;}
+.balloon:nth-child(3){left:70%;}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-100vh)}
+}
+
+/* SECTIONS */
+
+section{
+min-height:100vh;
+padding:80px 20px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+max-width:700px;
+margin:auto;
+opacity:0;
+transform:translateY(40px);
+transition:all 1s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{font-size:36px;margin-bottom:20px;}
+
+h2{margin-bottom:20px}
+
+/* EXPERIENCE CARDS */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+margin-top:20px;
+}
+
+.card{
+background:white;
+color:black;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+transition:transform .4s;
+}
+
+.card:hover{transform:translateY(-8px)}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.card p{padding:10px;font-size:14px}
+
+/* SECRET MESSAGE */
+
+#secretMessage{
+opacity:0;
+transform:translateY(40px);
+transition:2s;
+padding:60px;
+}
+
+#secretMessage.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* BACK TO TOP */
+
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#6b4e6b;
+color:white;
+border:none;
+border-radius:50%;
+width:45px;
+height:45px;
+font-size:20px;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div id="passwordPage">
+<h2>Enter the secret word 🔒</h2>
+<input type="password" id="pass">
+<button onclick="checkPass()">Enter</button>
+</div>
+
+<audio id="song" loop>
+<source src="https://www.youtube.com/watch?v=mt9xg0mmt28">
+</audio>
+
+<div class="hearts"></div>
+
+<div class="balloons">
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+</div>
+
+<section>
+<h1>Hi Aduu ❤️</h1>
+<p>I made this little website for you.</p>
+<p>Scroll slowly.</p>
+</section>
+
+<section>
+<h2>Things I hope to experience with you</h2>
+
+<div class="gallery">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1501973801540-537f08ccae7b">
+<p>Watching sunsets together</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21">
+<p>Walking in the rain</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800">
+<p>Travelling together</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+<p>Exploring abundant places</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+<h2>A message from my heart</h2>
+<p id="typingText"></p>
+</section>
+
+<section>
+<h2>Why you are special</h2>
+<ul>
+<li>Your smile</li>
+<li>Your kindness</li>
+<li>Your personality</li>
+<li>The way you make days better</li>
+</ul>
+</section>
+
+<section>
+<h2>This song reminds me of you</h2>
+
+<iframe width="100%" height="250"
+src="https://www.youtube.com/embed/mt9xg0mmt28?start=45"
+frameborder="0" allowfullscreen></iframe>
+
+</section>
+
+<div id="secretMessage">
+✨ You reached the end.  
+If you're reading this, it means you cared enough to see everything. ❤️
+</div>
+
+<button id="topBtn">⬆</button>
+
+<script>
+
+/* PASSWORD */
+
+function checkPass(){
+
+let p=document.getElementById("pass").value;
+
+if(p=="forever"){
+
+document.getElementById("passwordPage").style.display="none";
+document.body.classList.add("show");
+
+heartConfetti();
+
+}
+
+else{
+alert("Wrong password");
+}
+
+}
+
+/* HEART CONFETTI */
+
+function heartConfetti(){
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+heart.style.position="fixed";
+heart.style.left="50%";
+heart.style.top="50%";
+heart.style.fontSize="20px";
+heart.style.transform=`translate(${Math.random()*400-200}px,${Math.random()*400-200}px)`;
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),2000);
+
+}
+
+}
+
+/* FLOATING HEARTS */
+
+setInterval(()=>{
+
+const heart=document.createElement("span");
+
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*10+15)+"px";
+
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>heart.remove(),10000)
+
+},2000)
+
+/* STARS */
+
+for(let i=0;i<40;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+
+document.querySelector(".stars").appendChild(star);
+
+}
+
+/* SCROLL REVEAL */
+
+const sections=document.querySelectorAll("section");
+
+window.addEventListener("scroll",()=>{
+
+sections.forEach(section=>{
+
+if(section.getBoundingClientRect().top<window.innerHeight-100){
+
+section.classList.add("show");
+
+}
+
+});
+
+});
+
+/* SECRET MESSAGE */
+
+window.addEventListener("scroll",function(){
+
+let scrollPosition=window.innerHeight+window.scrollY;
+
+if(scrollPosition>=document.body.offsetHeight-50){
+
+document.getElementById("secretMessage").classList.add("show");
+
+}
+
+});
+
+/* BACK TO TOP */
+
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>300){
+topBtn.style.display="block";
+}else{
+topBtn.style.display="none";
+}
+
+});
+
+topBtn.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+/* TYPING MESSAGE */
+
+const message="Sometimes it's hard to explain why someone means so much. But you make ordinary days feel special.";
+
+let i=0;
+
+function typeMessage(){
+
+if(i<message.length){
+
+document.getElementById("typingText").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,40);
+
+}
+
+}
+
+window.onload=typeMessage;
+
+</script>
+
+</body>
+</html>
